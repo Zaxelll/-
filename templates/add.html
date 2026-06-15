@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Добавить — Wishlist{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card card-body shadow-sm">
+            <h3 class="mb-4">Добавить новое желание</h3>
+            <form action="{{ url_for('add_wish') }}" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Название желания *</label>
+                    <input type="text" name="title" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Цена (руб.) *</label>
+                    <input type="number" step="0.01" name="price" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Ссылка на товар</label>
+                    <input type="url" name="item_url" class="form-control" placeholder="https://...">
+                </div>
+                <div class="d-flex justify-content-between">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary">Назад</a>
+                    <button type="submit" class="btn btn-success">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
